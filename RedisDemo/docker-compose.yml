@@ -1,0 +1,15 @@
+version: '3.8'
+services:
+  redis:
+    image: redis:7
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+  app:
+    build: .
+    depends_on:
+      - redis
+    environment:
+      - REDIS_CONNECTION=redis:6379
+    ports:
+      - "5000:80"
